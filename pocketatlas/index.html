@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff0c9;--gold:#ffca69}
+body{margin:0;background:#143e3b;color:var(--paper);font:16px/1.35 system-ui,sans-serif}
+main{isolation:isolate;position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;
+ background:repeating-linear-gradient(94deg,#051b2110 0 1px,transparent 2px 5px),
+ radial-gradient(ellipse at 45% 45%,#34675b,#153f3d 70%,#092e30)}
+#desk{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(92vw,870px)}
+header{height:76px;padding:0 4px}
+h1,h2{font:bold 34px/1 Georgia,serif;margin:0;letter-spacing:-1.4px}
+h1{display:flex;align-items:center;gap:11px}
+h1 svg{width:39px;color:var(--gold);transform:rotate(-9deg)}
+#stamps{display:flex;gap:7px}
+#stamps i{font:bold 14px Georgia;display:grid;place-items:center;border:1.5px dashed #fff0c999;color:#fff0c9bc;width:30px;aspect-ratio:1;border-radius:50%}
+#stamps .here{border:2px solid var(--gold);color:var(--gold)}
+#stamps .done{color:#163f39;background:var(--gold);border:1px solid var(--gold);box-shadow:inset 0 0 0 2px #20524a}
+section{text-align:center}
+small{color:var(--gold);font:bold 12px/1.6 ui-monospace,monospace;letter-spacing:2.5px;text-transform:uppercase}
+h2{font-size:clamp(26px,4svh,38px);letter-spacing:-.7px}
+#stage{position:relative;width:min(100vw,1000px,calc((100svh - 221px)*11/9));min-width:min(100vw,420px);aspect-ratio:11/9}
+#page{display:block;width:100%;height:100%}
+button{font:inherit;font-weight:bold;touch-action:manipulation;color:inherit;cursor:pointer;border:none;transition:background .15s}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.fold{position:absolute;background:transparent;border-radius:22px;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:0}
+.fold:focus-visible{outline-color:#f87935}
+@media(hover:hover){.fold:hover{background:#fff8bf28}#reset:hover{background:#ffffff18}}
+footer{justify-content:center;min-height:90px;padding:4px 0 19px;gap:24px}
+#note{margin:0;max-width:370px;text-wrap:balance;font-weight:500}
+#reset,#next{border-radius:30px;min-height:46px;padding:10px 19px;white-space:nowrap;font-size:15px}
+#reset{background:transparent;border:1px solid #fff0c984}
+#next{color:#173b35;background:var(--gold);box-shadow:0 4px #a7602c}
+#next:hover{background:#ffdb88}
+#next:active{transform:translateY(3px);box-shadow:none}
+@media(max-width:1020px){header{padding-left:48px}}
+@media(max-width:620px){
+header{width:100%;padding:0 13px 0 62px;height:64px}
+h1{font-size:25px;gap:7px;letter-spacing:-1px}
+h1 svg{width:27px}
+#stamps{gap:4px}
+#stamps i{width:24px;font-size:12px}
+section{margin-top:auto}
+#stage{margin:12px 0;width:105vw}
+footer{flex-direction:column;text-align:center;gap:14px;margin-bottom:auto;min-height:135px}
+#note{max-width:320px;min-height:44px;display:grid;align-items:center}
+}
+@media(max-width:365px){h1 svg{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+main{display:grid;grid-template-columns:55% 45%;grid-template-rows:auto auto auto;justify-items:center}
+header,section,footer{grid-column:2;padding:0;flex-direction:column;width:auto;text-align:center;gap:7px;height:auto}
+h1{font-size:23px}h1 svg{width:26px}
+#stage{grid-column:1;grid-row:1/4;width:min(55vw,120svh);min-width:0;margin:0}
+footer{padding:0 12px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+  <canvas id="desk" aria-hidden="true"></canvas>
+  <header>
+    <h1><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M1 7L12 2V28L1 33ZM15 2L25 7V33L15 28ZM28 7L39 2V28L28 33Z"/><path fill="none" stroke="#19433d" stroke-width="2" stroke-dasharray="3 2" d="M4 23Q10 5 17 17T35 10"/></svg>Pocket Atlas</h1>
+    <div id="stamps"></div>
+  </header>
+  <section><small></small><h2></h2></section>
+  <div id="stage"><canvas id="page" width="1650" height="1350" aria-label="Paper trail map"></canvas></div>
+  <footer><p id="note" role="status"></p><button id="reset">↺ Reset</button><button id="next" hidden></button></footer>
+</main>
+<script type="module" src="./atlas.js"></script>
+</body>
+</html>
