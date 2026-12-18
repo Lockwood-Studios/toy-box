@@ -15,7 +15,7 @@ export const maps = [
   },
   {
     name: 'Heron Marsh', folds: 'TBR',
-    lines: ['02 12 S', 'S 16 15 25 35 36 46 45 55 65 66 S', 'S 72 71 81 82 E', 'N 30 31 41 51 N', 'E 42 41']
+    lines: ['02 12 S', 'S 16 15 25 35 36 46 45 55 65 66 S', 'S 72 71 81 82 E', 'N 30 31 21 20 N', 'E 42 41']
   },
   {
     name: 'Moonrise Peak', folds: 'LTR',
