@@ -1,9 +1,10 @@
 {
   "title": "Pocket Atlas",
-  "blurb": "Fold a little paper landscape to join the trail. Watch a tiny hiker clamber across the creases and find a way home.",
+  "blurb": "Fold a little paper landscape to join the trail and watch a tiny hiker clamber across the creases to get home.",
   "added": "2026-12-18",
   "category": "games",
   "tags": ["puzzle", "fold", "map", "trail", "paper", "walking", "hiking"],
   "tape": "teal",
+  "share": { "y": 60 },
   "capture": { "width": 960, "height": 720, "wait": 900 }
 }

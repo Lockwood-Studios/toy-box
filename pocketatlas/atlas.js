@@ -1,5 +1,5 @@
 import { maps, folds, toggle, layout, trace } from './maps.js'
-import { pen, print, walker } from './print.js'
+import { pen, print, walker, desk } from './print.js'
 
 const get = s => document.querySelector(s)
 const page=get('#page'), stage=get('#stage'), note=get('#note')
@@ -124,11 +124,15 @@ function creases([ox,oy]) {
     const {axis,line,sign}=folds[side]
     const vert=axis==='x', folded=order.includes(side)
     const a=line*100, lo=100*(vert?r.y:r.x), len=100*(vert?r.h:r.w)
-    const x=vert?a:lo+len+36, y=vert?lo-36:a
+    // Keep tabs clear of one another when two folded edges meet.
+    const after=vert ? order.includes('T') : !map.folds.includes('B')
+    const tab=after?lo+len+36:lo-36
+    const x=vert?a:tab, y=vert?tab:a
     // The tab and the whole dotted line are one native button.
     const long=len+91
-    b.style.left=(ox+(vert?a:lo+long/2))/11+'%'
-    b.style.top=(oy+(vert?lo+len-long/2:a))/9+'%'
+    const mid=lo+len/2+(after?45.5:-45.5)
+    b.style.left=(ox+(vert?a:mid))/11+'%'
+    b.style.top=(oy+(vert?mid:a))/9+'%'
     b.style.width=(vert?78:long)/11+'%'
     b.style.height=(vert?long:78)/9+'%'
     c.save()
@@ -293,4 +297,5 @@ function draw() {
   c.restore()
   if(phase==='folding' || phase==='walking') frame=requestAnimationFrame(draw)
 }
+new ResizeObserver(() => desk(get('#desk'))).observe(get('main'))
 start(0)

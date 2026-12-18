@@ -182,3 +182,62 @@ export function walker(c,x,y,face,stride,brace) {
   oval(reach,-22+brace*13,6,6,'#ffcc92','#302722',3)
   c.restore()
 }
+
+// Desk details stay outside the play area.
+export function desk(canvas) {
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  canvas.width=w*2; canvas.height=h*2
+  const c=canvas.getContext('2d')
+  c.scale(2,2)
+  const {path,oval,box,label}=pen(c)
+  for(const [x,y] of [[.02*w,.82*h],[.96*w,.17*h]]) {
+    c.save(); c.translate(x,y); c.rotate(-.65)
+    for(let n=0;n<16;n++) {
+      let d=''
+      for(let j=0;j<=128;j++) {
+        const a=j*Math.PI/64
+        const r=(70+n*14)*(1+.12*Math.sin(a*3)+.06*Math.cos(a*5+n*.1))
+        d+=(j?'L':'M')+(1.23*r*Math.cos(a))+' '+(.81*r*Math.sin(a))
+      }
+      path(d,null,'#fff3b711',1)
+    }
+    c.restore()
+  }
+  if(w<880 || h<540)return
+  const s=Math.min(1,(w-Math.min(1000,h*1.22-270))/650)
+  c.save(); c.translate(w*.115,h*.69); c.scale(s,s); c.rotate(-.25)
+  c.shadowColor='#071a1cbb'; c.shadowBlur=24; c.shadowOffsetY=12
+  oval(0,-103,16,16,null,'#ad7839',7)
+  oval(0,0,94,94,'#986632')
+  c.shadowColor='transparent'
+  oval(0,-4,92,92,'#dfad61','#f1cf89',3)
+  oval(0,-4,81,81,'#163b38','#72461e',6)
+  c.translate(0,-4)
+  oval(0,0,53,53,null,'#ddb577',1)
+  for(let j=0;j<60;j++) {
+    box(-1,68,2,j%5?5:10,'#e2bd7d')
+    c.rotate(Math.PI/30)
+  }
+  for(let j=0;j<4;j++) {
+    label('NESW'[j],0,-53,'bold 16px Georgia',cream)
+    path('M-5 0L0 -44L5 0Z','#d5b97d')
+    c.rotate(Math.PI/2)
+  }
+  c.rotate(.61)
+  path('M-10 0L0 -56L10 0Z','#e05030')
+  path('M-10 0L0 56L10 0Z',cream)
+  oval(0,0,7,7,'#d8a458','#764424',2)
+  c.restore()
+  c.save(); c.translate(w*.888,h*.49); c.scale(s,s); c.rotate(.31)
+  c.shadowColor='#0a2021'; c.shadowBlur=16; c.shadowOffsetY=9
+  path('M-14 -163H14V147L0 200L-14 147Z','#ffbe47')
+  c.shadowColor='transparent'
+  box(5,-140,9,287,'#ce6e24')
+  box(-14,-140,7,287,'#ffe08a')
+  path('M-14 147L-6 143L4 148L14 144L0 200Z','#edcb98')
+  path('M-5 181L5 181L0 200Z','#162e2d')
+  box(-14,-174,28,26,'#e88568')
+  box(-15,-150,30,26,'#cdb587')
+  for(let y=-148;y<-124;y+=5)box(-15,y,30,2,'#776952')
+  c.restore()
+}
