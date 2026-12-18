@@ -32,7 +32,7 @@ function start(i) {
   buttons={}
   for (const side of map.folds) {
     const b=document.createElement('button')
-    b.className='fold'
+    b.className=folds[side].axis==='x'?'fold':'fold horizontal'
     b.dataset.side=side
     b.onclick=()=>change(side)
     stage.append(b)
@@ -128,13 +128,14 @@ function creases([ox,oy]) {
     const after=vert ? order.includes('T') : !map.folds.includes('B')
     const tab=after?lo+len+36:lo-36
     const x=vert?a:tab, y=vert?tab:a
-    // The tab and the whole dotted line are one native button.
+    // One native button per crease. Only its round tab sits above crossing strips.
     const long=len+91
     const mid=lo+len/2+(after?45.5:-45.5)
-    b.style.left=(ox+(vert?a:mid))/11+'%'
-    b.style.top=(oy+(vert?mid:a))/9+'%'
-    b.style.width=(vert?78:long)/11+'%'
-    b.style.height=(vert?long:78)/9+'%'
+    b.style.setProperty('--x',(ox+(vert?a:mid))/11+'%')
+    b.style.setProperty('--y',(oy+(vert?mid:a))/9+'%')
+    b.style.setProperty('--width',(vert?78:long)/11+'%')
+    b.style.setProperty('--height',(vert?long:78)/9+'%')
+    b.style.setProperty('--tab',50+100*(tab-mid)/long+'%')
     c.save()
     if(!vert) c.transform(0,1,1,0,0,0)
     box(a-7,lo,14,len,'#fff8d6c9')

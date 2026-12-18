@@ -2,9 +2,13 @@
 
 Added 2026-12-18. Fold a paper map to bring a hiker home. A practice fold leads to four walks, with trails printed on the reverse in the last one. The completed cover keeps all four walks until replay or reload.
 
+Fixed 2026-12-18 (R-03672). An arrow now takes priority over any other crease underneath it. On Moonrise Peak, tapping the down arrow after folding right keeps the right flap in place and brings the top flap over it.
+
 ## Checking the toy
 
 Run `node --test scripts/pocketatlas.test.mjs` from the repository root. The tests enumerate every ordered subset of the marked creases, including the unfolded sheet. They check one winning order per map and rule out a front-only solution on the last map.
+
+For the browser regression test, use a running local dev server and the supplied Chromium connection. With `playwright-core` installed in the parent workspace, run `node scripts/pocketatlas.browser.mjs "$CDP_URL" "$DEV_URL"` from the repository root. Pass the browser WebSocket endpoint and the local site origin. The test plays from the board with mouse and emulated touch, aims at the painted arrows, checks the folded edges after every move and undoes a fold using the dashed line.
 
 Open Pocket Atlas from the board. Tap a dashed line or arrow. Tap it again to undo, or reset the current map. The walker can be interrupted by another fold. At home, continue with the button below the map.
 
