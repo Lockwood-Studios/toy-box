@@ -146,6 +146,10 @@ canvas.onpointercancel = canvas.onlostpointercapture = e => {
   if (drag?.id===e.pointerId) cancel()
 }
 window.addEventListener('blur',cancel)
+window.addEventListener('resize',()=>{
+  cancel()
+  find('#ticket').style.minHeight = ''
+})
 canvas.onkeydown = e => {
   if (!sheet.active || drag) return
   if (e.key==='Enter' || e.key===' ') {
