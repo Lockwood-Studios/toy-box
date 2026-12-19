@@ -168,7 +168,7 @@ function koi({ c, local, path, cut, dot, type, screen, rect }, ink) {
       dot(135,0,11,3)
       dot(114,25,5)
       dot(139,40,7,2)
-      path('M-170 -104 A42 42 0 1 1 -145 -145 L-148 -108Z')
+      path('M-166 -140 A38 38 0 1 0 -135 -109 L-169 -105Z')
     } else {
       dot(-10,-69,22)
       dot(65,-64,14)
@@ -191,6 +191,7 @@ function alpine({ path, dot, cut, rect, type, local, screen }, ink) {
   } else if (ink==='Cyan') {
     path(peaks)
     cut(()=>path('M90 254L129 207L161 242L134 232L127 245L120 234Z M154 258L232 147L312 248L248 202L237 221L213 200Z M338 255L373 210L404 252L371 237Z'))
+    cut(()=>path('M42 316 H320 A16 16 0 0 1 336 332V347H42Z'))
     rect(42,375,416,37)
     screen(40,122,89,72)
   } else if (ink==='Magenta') {
@@ -251,7 +252,7 @@ function market({ c, dot, local, path, star, cut, type, rect, screen }, ink) {
       }
     }
     if (y || m) rect(56,276,96,144)
-    if (m) cut(()=>rect(57,306,96,59))
+    if (m) cut(()=>rect(57,306,96,87))
     if (b) {
       rect(62,363,87,30)
       for(let i=0;i<4;i++) dot(75+i*21,337,10)
