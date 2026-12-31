@@ -70,7 +70,8 @@ The `?.` keeps the toy working when it's opened straight from its folder, where 
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Writes the site to `dist/`: every toy folder (with a Home button added to its page) plus the generated home page. Stops with a clear message if a `toy.json` is invalid |
+| `npm run build` | Writes the site to `dist/`: every toy folder (with a Home button added to its page) plus the generated home page. Stops with a clear message if a `toy.json` is invalid. Only kinds of file a page loads are published (`SERVED` in `scripts/build.mjs`); notes, asset sources and dotfiles stay in the repository, and the build lists what it left out |
+| `node --test scripts/build.test.mjs` | Checks which files the build publishes |
 | `npm run dev` | Builds, then serves `dist/` locally with the vote API beside it (`PORT` overrides 5173). Votes last until it stops, unless `DATABASE_URL` is set |
 | `npm test --prefix server` | Tests the vote service (after `npm ci --prefix server`). Set `TEST_DATABASE_URL` to run them on a real Postgres too, in a throwaway schema |
 | `npm run shots` | Captures previews for toys that don't have one yet. Name toys to re-capture them (`npm run shots -- cave`), or pass `--all`. Needs Node 22+ and Chrome (set `CHROME_PATH` if Chrome isn't found) |

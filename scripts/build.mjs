@@ -1,7 +1,7 @@
 // Builds the static site into dist/: copies every toy folder and writes the home page.
 // Usage: node scripts/build.mjs
 import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname, relative, sep, posix } from 'node:path';
+import { join, dirname, relative, extname, basename, sep, posix } from 'node:path';
 import { createHash } from 'node:crypto';
 import { ROOT, loadToys } from './lib/toys.mjs';
 import { esc, tape, tapeColor } from './lib/tape.mjs';
@@ -90,6 +90,21 @@ function addLoader(file) {
   if (!body) throw new Error(`${file} has no <body> tag for the loading bar`);
   const at = body.index + body[0].length;
   writeFileSync(file, html.slice(0, at) + loader + html.slice(at));
+}
+
+// Only files a page can load are published. A toy's folder may also hold notes, asset sources and scripts that made
+// them; those stay in the repository, and the build says which it left out. A toy that loads a new kind of file needs
+// its extension added here.
+const SERVED = new Set(['.html', '.css', '.js', '.mjs', '.json', '.wasm', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.ico',
+  '.woff', '.woff2', '.ttf', '.otf', '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm', '.glb', '.gltf', '.bin', '.ktx2', '.hdr']);
+const leftOut = [];
+function publish(from, to, skip) {
+  for (const file of walk(from)) {
+    const rel = relative(from, file);
+    if (rel === skip) continue;
+    if (SERVED.has(extname(file).toLowerCase()) && !rel.split(sep).some(part => part.startsWith('.'))) cpSync(file, join(to, rel));
+    else if (basename(file) !== '.DS_Store') leftOut.push(relative(ROOT, file).split(sep).join('/'));
+  }
 }
 
 // Right after a deploy the CDN can still hand out the last deploy's copy of one file for a few minutes, and a toy
@@ -336,13 +351,13 @@ if (problems.length) {
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 for (const t of toys) {
-  cpSync(t.dir, join(DIST, t.slug), { recursive: true, filter: src => !src.endsWith('toy.json') });
+  publish(t.dir, join(DIST, t.slug), 'toy.json');
   versionScripts(join(DIST, t.slug), t.entry);
   addHomeButton(join(DIST, t.slug, t.entry), t.entry.split('/').length);
   addToHead(join(DIST, t.slug, t.entry), toyShareTags(t) + viewing + opening(t.slug) + analytics);
   if (t.loader) addLoader(join(DIST, t.slug, t.entry));
 }
-for (const f of readdirSync(SITE)) if (f !== 'index.html') cpSync(join(SITE, f), join(DIST, f), { recursive: true });
+publish(SITE, DIST, 'index.html');
 
 const count = `${toys.length} ${toys.length === 1 ? 'toy' : 'toys'} on the board`;
 const html = readFileSync(join(SITE, 'index.html'), 'utf8')
@@ -360,6 +375,7 @@ writeFileSync(join(DIST, 'index.html'), html);
 const wordy = toys.filter(t => /[.!?]["')\]]*\s+\S/.test(String(t.blurb).trim())).map(t => t.slug);
 const missing = toys.filter(t => !t.hasPreview).map(t => t.slug), unshared = toys.filter(t => !existsSync(join(t.dir, 'og.jpg'))).map(t => t.slug);
 console.log(`Built ${count} → dist/`);
+if (leftOut.length) console.log(`Not published (not a kind of file a page loads): ${leftOut.join(', ')}`);
 if (missing.length) console.log(`No preview image yet for: ${missing.join(', ')} — run \`npm run shots\`.`);
 if (unshared.length) console.log(`No share image yet for: ${unshared.join(', ')} — run \`npm run og -- ${unshared.join(' ')}\`; their links show the home page's for now.`);
 if (wordy.length) console.log(`Blurb runs past one sentence for: ${wordy.join(', ')} — the cards are small; keep each to one.`);
